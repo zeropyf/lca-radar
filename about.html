@@ -1185,6 +1185,12 @@ html.force-light .topbar .theme-switch .thumb{transform:translateX(0)}
 .wk-table td a{color:var(--link)}
 .wk-table td:first-child{color:var(--body)}
 #wmain[hidden],#wrail[hidden]{display:none}
+/* 周报英文双生版：默认只显示中文版；切英文时只显示 .wk-en 版（showWeekly 的 hidden 属性仍生效）。
+   无英文版的往期（旧周报）自动回退中文：仅当存在未隐藏的英文版时才隐藏中文版。 */
+.wk-issue.wk-en,.wk-rail.wk-en{display:none}
+html.lang-en #wmain:has(.wk-issue.wk-en:not([hidden])) .wk-issue:not(.wk-en){display:none}
+html.lang-en #wrail:has(.wk-rail.wk-en:not([hidden])) .wk-rail:not(.wk-en){display:none}
+html.lang-en .wk-issue.wk-en:not([hidden]),html.lang-en .wk-rail.wk-en:not([hidden]){display:block}
 /* ===== v28r10：按用户拍板（2026-10-08）=====
    - 来源行：维持弱化，不做 chip（撤销 v28r9 的 pill 化，回到 base 的灰色弱化样式）
    - 查看原文：青色字体，不加外围圆环 */
